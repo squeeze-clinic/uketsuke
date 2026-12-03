@@ -123,6 +123,19 @@ h3{margin:22px 0 6px;font-size:1.1rem}
 .medicine-grid>div{display:block;padding:12px}
 .medicine-grid b{display:block;margin-bottom:4px;color:#15596e;font-size:.84rem}
 @media(max-width:670px){.visit-steps{max-width:490px;margin-inline:auto}.visit-copy{padding:12px 14px 15px}}
+.medicine-figure,.oral-drugs{scroll-margin-top:88px}
+.medicine-grid>.med-card{display:grid;align-content:start;justify-items:start;gap:8px;padding:12px 14px;font-size:.95rem;line-height:1.65}
+.med-art{display:block;width:82px;height:auto}
+.medicine-grid .med-card b{font-size:1rem;line-height:1.45;color:#124f64}
+.oral-drugs{margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.oral-drugs h3{margin-top:0}
+.oral-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+.oral-grid .med-card{background:var(--ice)}
+.med-card a,.med-combo a{font-size:.875rem}
+.med-combo{padding:14px 16px;border:1px solid var(--line);border-left:4px solid #18818a;border-radius:10px;background:#f3faf9}
+.med-combo h4{margin:0;font-size:1rem}
+.med-combo p{margin:5px 0 0}
+@media(max-width:670px){.oral-grid{grid-template-columns:1fr}.medicine-grid>.med-card{grid-template-columns:60px minmax(0,1fr);align-items:start;gap:8px 11px}.med-art{width:100%}}
 </style>
 
 </head>
@@ -194,12 +207,12 @@ h3{margin:22px 0 6px;font-size:1.1rem}
 <h3>どんな薬ですか？</h3>
 <p>マンジャロの有効成分はチルゼパチドです。週1回の皮下注射薬で、血糖の調節に関わるGIPとGLP-1という2つの受容体に作用し、血糖値に応じてインスリンの分泌を促します。胃から食べ物が送り出される速度を遅らせる作用もあります。</p>
 <p><strong>国内で承認されているのは2型糖尿病の治療です。</strong>マンジャロを体重管理に使うことは承認適応外で、公的医療保険が適用されない自由診療です。処方の可否・用量・継続期間は医師が診察で判断します。自己判断で用量を変えないでください。</p>
-<figure class="medicine-figure">
-<figcaption>薬の作用を3つに分けると</figcaption>
+<figure class="medicine-figure" id="drug-action">
+<figcaption>イラストで見る、マンジャロのはたらき</figcaption>
 <div class="medicine-grid">
-<div><b>作用する場所</b>GIPとGLP-1の2つの受容体に作用します。</div>
-<div><b>血糖への作用</b>血糖値に応じてインスリンの分泌を促します。</div>
-<div><b>胃への作用</b>食べ物が胃から送り出される速度を遅らせます。</div>
+<div class="med-card"><svg viewBox="0 0 96 80" class="med-art" aria-hidden="true" focusable="false" fill="none" stroke="#14677b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="40" r="36" fill="#e6f7f6" stroke="none"/><path d="M15 53h13c6 0 6 12 12 12s6-12 12-12h20" stroke="#70aeb7"/><path d="M22 44h9c7 0 9 12 14 12s7-12 14-12h13"/><path d="M30 21c0-4 4-8 9-8 4 0 7 3 8 6 3-4 7-4 10-2 4 2 5 8 1 11l-13 10-12-10c-2-2-3-4-3-7Z" fill="#79d5ca"/><path d="M71 21v12m-6-6h12" stroke="#70aeb7"/></svg><div><b>2種類の受容体に作用</b>GIPとGLP-1という、血糖の調節に関わる2種類の受容体に作用します。</div></div>
+<div class="med-card"><svg viewBox="0 0 96 80" class="med-art" aria-hidden="true" focusable="false" fill="none" stroke="#14677b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="40" r="36" fill="#e6f7f6" stroke="none"/><path d="M37 14c4 11 15 18 15 29a15 15 0 1 1-30 0c0-9 10-20 15-29Z" fill="#f3a7a6"/><path d="M30 44a8 8 0 0 0 5 7" stroke="#fff"/><path d="M63 32h11m-5.5-5.5v11m-10 12 5-3 5 3v6l-5 3-5-3z" stroke="#178a88"/><circle cx="76" cy="62" r="4" fill="#79d5ca"/></svg><div><b>血糖値に応じてはたらく</b>血糖値が高いときに、インスリンが出るのを促します。</div></div>
+<div class="med-card"><svg viewBox="0 0 96 80" class="med-art" aria-hidden="true" focusable="false" fill="none" stroke="#14677b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="40" r="36" fill="#e6f7f6" stroke="none"/><path d="M48 12v11c0 6 3 10 8 10 2-10 10-11 17-7 8 5 10 15 7 24-5 15-21 19-31 15-7-2-11-9-17-8-3 1-4 4-4 9h-8c0-14 6-20 15-20 5 0 9 2 11 2 5 0 6-4 5-8-2-5-11-8-11-18V12" fill="#ffc8b8"/><path d="M62 38c7-3 12 3 10 9s-8 10-15 10" stroke="#b45b58"/><circle cx="67" cy="45" r="1" fill="#b45b58" stroke="none"/></svg><div><b>胃の動きにも作用</b>食べ物が胃から小腸へ移るのをゆるやかにします。</div></div>
 </div>
 </figure>
 <h3>診察前に伝えてほしいこと</h3>
@@ -220,6 +233,18 @@ h3{margin:22px 0 6px;font-size:1.1rem}
 <li><a href="https://www.pmda.go.jp/drugs/2026/P20260519001/530471000_30600AMX00288_A100_1.pdf">国内の承認条件（PMDA）</a></li>
 <li><a href="https://www.fda.gov/news-events/press-announcements/fda-approves-new-medication-chronic-weight-management">米国の承認と安全性情報（FDA）</a></li>
 </ul>
+<div class="oral-drugs" id="oral-drugs">
+<h3>メトホルミンとダパグリフロジンの違い</h3>
+<p>どちらも血糖の管理に使われる飲み薬ですが、主にはたらく場所が異なります。<strong>どちらも体重管理を目的とした国内承認はありません。</strong></p>
+<div class="medicine-grid oral-grid">
+<div class="med-card"><svg viewBox="0 0 96 80" class="med-art" aria-hidden="true" focusable="false" fill="none" stroke="#14677b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="40" r="36" fill="#e6f7f6" stroke="none"/><path d="M20 32c5-11 20-15 38-13 9 1 22 2 23 10 1 8-11 12-21 13-9 1-12 9-22 13-10 4-19-3-20-13-.5-4 0-7 2-10Z" fill="#f2ae99"/><path d="M49 20c4 6 2 13-2 18" stroke="#a95354"/><path d="M31 33c-5 1-7 4-7 8" stroke="#fff"/><circle cx="66" cy="55" r="11" fill="#b9e9db"/><path d="M61 55h10" stroke="#187a78"/></svg><div><b>肝臓｜メトホルミン</b>主に肝臓で新しく糖をつくるのを抑えます。下痢・吐き気などのほか、重大な副作用に乳酸アシドーシスがあります。<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/480235_3962002F2086_1_11">添付文書（PMDA）</a></div></div>
+<div class="med-card"><svg viewBox="0 0 96 80" class="med-art" aria-hidden="true" focusable="false" fill="none" stroke="#14677b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="48" cy="40" r="36" fill="#e6f7f6" stroke="none"/><path d="M32 16c-10-2-16 7-16 20 0 10 5 17 12 17 8 0 12-5 11-11-4-3-5-6-1-10 5-6 2-14-6-16Zm32 0c10-2 16 7 16 20 0 10-5 17-12 17-8 0-12-5-11-11 4-3 5-6 1-10-5-6-2-14 6-16Z" fill="#f6b2a7"/><path d="M37 39c8 0 6 9 6 14m16-14c-8 0-6 9-6 14" stroke="#1b8888"/><path d="M48 51c-3 5-7 8-7 12a7 7 0 0 0 14 0c0-4-4-7-7-12Z" fill="#96e2df"/></svg><div><b>腎臓｜ダパグリフロジン</b>腎臓で糖が血液に戻るのを抑え、尿に糖を出しやすくします。<strong>スーグラ（イプラグリフロジン）とは同じSGLT2阻害薬ですが、有効成分は別です。</strong>脱水、尿路・性器感染、ケトアシドーシスなどに注意が必要です。<a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/3969019F1027_2?user=2">ダパグリフロジン（PMDA）</a>・<a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/3969018F1022_1?user=2">スーグラ（PMDA）</a></div></div>
+</div>
+<div class="med-combo">
+<h4>併用すると体重がより減る？</h4>
+<p><strong>体重管理を目的に、マンジャロにこの2剤を足すと減量効果が上がるとは確認されていません。</strong> 2型糖尿病の研究では、メトホルミンなどを使っている方にチルゼパチドを追加する治療が検討されていますが、この3剤の組み合わせがマンジャロ単独よりも体重管理に有効かを調べた試験ではありません。自己判断で追加・切り替えをせず、服用中の薬は診察時にお伝えください。<a href="https://pubmed.ncbi.nlm.nih.gov/34370970/">臨床試験（SURPASS-3）</a></p>
+</div>
+</div>
 </section>
 <section class="wrap section" id="visit" aria-labelledby="visit-title">
 <h2 id="visit-title">受診の流れ</h2>
