@@ -105,7 +105,10 @@ button:disabled{opacity:.45}
   <!-- 受付済み -->
   <section class="card" data-step="pending" hidden>
     <div class="done-mark">✓</div>
-    <p class="center"><b>すでに受付済みです。</b><br>医師が内容を確認したら、このLINEでご連絡します。少しお待ちください。</p>
+    <p class="center"><b>すでに問診票を受け付けています。</b><br>まだ公式LINEへ受付メッセージを送っていない方は、下のボタンからお送りください。</p>
+    <p class="hint center">下のボタンで公式LINEを開き、入力済みの「受付しました」を<b>送信</b>してください。氏名や問診内容を書く必要はありません。</p>
+    <a class="primary" href="https://line.me/R/oaMessage/%40887vpmbj/?%E5%8F%97%E4%BB%98%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F" style="display:block;width:100%;text-align:center;text-decoration:none">公式LINEを開いて受付メッセージを送る</a>
+    <p class="hint center">すでに送った方は、再送せずに医師からの案内をお待ちください。</p>
     <div class="paynote" style="margin-top:16px"><b>すでに受診したことがある方</b><br>問診票を送り直さず、再診の空き枠を確認できます。<button type="button" class="secondary" style="width:100%;margin-top:8px" onclick="openRepeatBooking(this)">再診の予約へ</button></div>
     <button class="primary" style="width:100%" onclick="closeApp()">閉じる</button>
     <p class="hint center" style="margin-top:14px" id="redoWrap">入力を間違えた場合は、送り直すことができます（前の受付は取り消されます）。</p>
@@ -193,8 +196,10 @@ button:disabled{opacity:.45}
   <!-- 完了 -->
   <section class="card" data-step="done" hidden>
     <div class="done-mark">✓</div>
-    <p class="center"><b>受け付けました。</b><br>医師が内容を確認後、公式LINEで予約をご案内します。<br>案内が届いたらメニューの「予約」から日時をお選びください。お申し込み後は当院からの確定連絡をお待ちください。</p>
-    <button class="primary" style="width:100%" onclick="closeApp()">閉じる</button>
+    <p class="center"><b>問診票を受け付けました。</b><br>予約案内を受け取るため、最後に公式LINEへ一言お送りください。</p>
+    <p class="hint center">下のボタンで公式LINEを開き、入力済みの「受付しました」を<b>送信</b>してください。氏名や問診内容を書く必要はありません。</p>
+    <a class="primary" href="https://line.me/R/oaMessage/%40887vpmbj/?%E5%8F%97%E4%BB%98%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F" style="display:block;width:100%;text-align:center;text-decoration:none">公式LINEを開いて受付メッセージを送る</a>
+    <p class="hint center">医師が確認後、公式LINEで予約をご案内します。案内が届いたらメニューの「予約」から日時をお選びください。</p>
   </section>
 
   <p id="msg"></p>
