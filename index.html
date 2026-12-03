@@ -106,6 +106,7 @@ button:disabled{opacity:.45}
   <section class="card" data-step="pending" hidden>
     <div class="done-mark">✓</div>
     <p class="center"><b>すでに受付済みです。</b><br>医師が内容を確認したら、このLINEでご連絡します。少しお待ちください。</p>
+    <div class="paynote" style="margin-top:16px"><b>すでに受診したことがある方</b><br>問診票を送り直さず、再診の空き枠を確認できます。<button type="button" class="secondary" style="width:100%;margin-top:8px" onclick="openRepeatBooking(this)">再診の予約へ</button></div>
     <button class="primary" style="width:100%" onclick="closeApp()">閉じる</button>
     <p class="hint center" style="margin-top:14px" id="redoWrap">入力を間違えた場合は、送り直すことができます（前の受付は取り消されます）。</p>
     <button class="secondary" style="width:100%" id="redoBtn" onclick="redo()">内容を直して送り直す</button>
@@ -114,6 +115,7 @@ button:disabled{opacity:.45}
   <!-- 1 基本情報 -->
   <section class="card" data-step="1" hidden>
     <div class="paynote"><b>受診の前にご確認ください</b><br>・お支払いは<b>クレジットカードのみ</b>です（Visa・Mastercard・JCB・American Express・Diners Club・Discover）。銀行振込・代金引換・コンビニ払い・電子マネーはご利用いただけません。<br>・お薬は毎週水曜日に、ご自宅へ発送します（送料込み）。<br>・自由診療（保険適用外）です。料金表はLINEのメニュー「料金・お薬」でご覧いただけます。</div>
+    <div class="paynote" style="margin-bottom:10px"><b>すでに受診したことがある方</b><br>以前の受診で使ったLINEアカウントからお進みください。<button type="button" class="secondary" style="width:100%;margin-top:8px" onclick="openRepeatBooking(this)">再診の予約へ</button></div>
     <h2>1．基本情報</h2>
     <label class="f">当院の受診は初めてですか？<span class="req">必須</span></label>
     <div class="choices" data-name="first">
@@ -378,6 +380,19 @@ async function bookStart() {
   else bookData = await api({action: 'book_init', idToken});
   document.querySelector('h1').textContent = '診察のご予約'; document.querySelector('.lead').textContent = 'ビデオ通話での診察日時を選べます'; document.title = '診察のご予約｜Squeeze Clinic';
   bookRender(); show('book');
+}
+async function openRepeatBooking(button) {
+  if (button.disabled) return;
+  button.disabled = true;
+  msg('予約画面を読み込んでいます…');
+  try {
+    await bookStart(); // Reuse the existing LINE authentication and booking eligibility check.
+    msg('');
+  } catch (e) {
+    msg((e.message || '予約画面を開けませんでした。') + '\nLINE連携が済んでいない場合は、公式LINEのトークからご相談ください。');
+  } finally {
+    button.disabled = false;
+  }
 }
 function bookRender() {
   $('bookMin').textContent = bookData.minutes;
