@@ -100,10 +100,6 @@ h3{margin:22px 0 6px;font-size:1.1rem}
 .medicine-figure figcaption{font-weight:750;margin-bottom:10px}
 .medicine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .medicine-grid>div{min-width:0;display:flex;align-items:center;gap:9px;font-size:.90rem;line-height:1.5;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
-.medicine-grid .pictogram{width:38px;height:38px}
-.visit-steps .step-icon{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px}
-.visit-steps .pictogram{display:inline-grid;margin:0;color:#165e78}
-.visit-steps .step-number{margin:0;font-size:.85rem;font-weight:800;letter-spacing:.06em;color:#426a78}
 @media(max-width:670px){
 .page-quick a{flex-direction:column;gap:4px;min-height:68px;font-size:.77rem}
 .page-quick .pictogram{width:29px;height:29px;border-radius:9px}
@@ -112,6 +108,21 @@ h3{margin:22px 0 6px;font-size:1.1rem}
 .medicine-grid br{display:none}
 }
 
+
+/* Patient journey: full-size artwork, with real text below each scene. */
+.visit-steps{gap:16px;margin:16px 0 20px}
+.visit-steps li{min-width:0;padding:0;overflow:hidden;border-radius:16px}
+.visit-scene{position:relative;overflow:hidden;aspect-ratio:1;background:#cbf4f3}
+.visit-scene img{position:absolute;top:50%;left:0;width:300%;max-width:none;height:auto;display:block;transform:translateY(-50%)}
+.visit-scene--video img{left:-100%}
+.visit-scene--delivery img{left:-200%}
+.visit-copy{padding:14px 16px 18px}
+.visit-copy h3{display:flex;align-items:center;gap:9px;margin:0;font-size:1.08rem;line-height:1.45}
+.visit-copy .step-number{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;margin:0;border-radius:50%;background:#e7f4f3;color:#15596e;font-size:.78rem;font-weight:800}
+.visit-copy p{margin:7px 0 0;color:var(--soft);font-size:.92rem;line-height:1.65}
+.medicine-grid>div{display:block;padding:12px}
+.medicine-grid b{display:block;margin-bottom:4px;color:#15596e;font-size:.84rem}
+@media(max-width:670px){.visit-steps{max-width:490px;margin-inline:auto}.visit-copy{padding:12px 14px 15px}}
 </style>
 
 </head>
@@ -182,11 +193,11 @@ h3{margin:22px 0 6px;font-size:1.1rem}
 <p>マンジャロの有効成分はチルゼパチドです。週1回の皮下注射薬で、血糖の調節に関わるGIPとGLP-1という2つの受容体に作用し、血糖値に応じてインスリンの分泌を促します。胃から食べ物が送り出される速度を遅らせる作用もあります。</p>
 <p><strong>国内で承認されているのは2型糖尿病の治療です。</strong>マンジャロを体重管理に使うことは承認適応外で、公的医療保険が適用されない自由診療です。処方の可否・用量・継続期間は医師が診察で判断します。自己判断で用量を変えないでください。</p>
 <figure class="medicine-figure">
-<figcaption>図で見る、薬の主な作用</figcaption>
+<figcaption>薬の作用を3つに分けると</figcaption>
 <div class="medicine-grid">
-<div><span class="pictogram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6v3a3 3 0 0 0 6 0V6m0 3a3 3 0 0 0 6 0V6M4 14h16M4 18h16"/><circle cx="6" cy="4" r="1" fill="currentColor" stroke="none"/><circle cx="18" cy="4" r="1" fill="currentColor" stroke="none"/></svg></span><strong>GIP・GLP-1の<br>2つの受容体に作用</strong></div>
-<div><span class="pictogram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11z"/><path d="M9 14h6m-3-3v6"/></svg></span><strong>血糖に応じて<br>インスリンの分泌を促す</strong></div>
-<div><span class="pictogram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 3v5c0 1-1 2-2 2H7c-2 0-4 2-4 4s2 3 4 3h3c1 0 2 1 2 3v1m2-18v3c0 1 1 1 2 1 3 0 5 2 5 5s-3 7-7 7m1-8c-1 2-3 3-6 3"/></svg></span><strong>胃から食べ物が<br>送り出される速度を遅らせる</strong></div>
+<div><b>作用する場所</b>GIPとGLP-1の2つの受容体に作用します。</div>
+<div><b>血糖への作用</b>血糖値に応じてインスリンの分泌を促します。</div>
+<div><b>胃への作用</b>食べ物が胃から送り出される速度を遅らせます。</div>
 </div>
 </figure>
 <h3>診察前に伝えてほしいこと</h3>
@@ -211,9 +222,9 @@ h3{margin:22px 0 6px;font-size:1.1rem}
 <section class="wrap section" id="visit" aria-labelledby="visit-title">
 <h2 id="visit-title">受診の流れ</h2>
 <ol class="visit-steps">
-<li><span class="step-icon"><span class="pictogram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm3 5h8m-8 3h5"/></svg></span><span aria-hidden="true" class="step-number">01</span></span><strong>公式LINEで予約</strong><span>診察のご予約とお問い合わせは、Squeeze Clinicの公式LINEで受け付けます。</span></li>
-<li><span class="step-icon"><span class="pictogram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 6h4m-3 12h2M9.5 10.5h5v4h-5z"/></svg></span><span aria-hidden="true" class="step-number">02</span></span><strong>オンライン診察</strong><span>医師が持病や服用中の薬などを確認し、処方の可否を判断します。</span></li>
-<li><span class="step-icon"><span class="pictogram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5v-9zm0 0 8 3.5 8-3.5M12 11v9M8.5 6l8 3.5"/></svg></span><span aria-hidden="true" class="step-number">03</span></span><strong>お支払い・配送</strong><span>処方する場合は費用と配送条件をご案内し、カード決済後に配送します。</span></li>
+<li><div class="visit-scene"><img src="./visit-stories.webp" width="1650" height="550" alt="" loading="lazy" decoding="async"></div><div class="visit-copy"><h3><span aria-hidden="true" class="step-number">01</span>公式LINEで予約</h3><p>診察のご予約とお問い合わせは、Squeeze Clinicの公式LINEで受け付けます。</p></div></li>
+<li><div class="visit-scene visit-scene--video"><img src="./visit-stories.webp" width="1650" height="550" alt="" loading="lazy" decoding="async"></div><div class="visit-copy"><h3><span aria-hidden="true" class="step-number">02</span>オンライン診察</h3><p>医師が持病や服用中の薬などを確認し、処方の可否を判断します。</p></div></li>
+<li><div class="visit-scene visit-scene--delivery"><img src="./visit-stories.webp" width="1650" height="550" alt="" loading="lazy" decoding="async"></div><div class="visit-copy"><h3><span aria-hidden="true" class="step-number">03</span>お支払い・配送</h3><p>処方する場合は費用と配送条件をご案内し、カード決済後に配送します。</p></div></li>
 </ol>
 <p><a class="line-cta" href="https://line.me/R/ti/p/@887vpmbj">LINEで予約・問い合わせ</a></p>
 </section>
