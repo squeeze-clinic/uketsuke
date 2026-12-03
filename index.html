@@ -367,17 +367,38 @@ function savePad() {
 const MOCK = new URLSearchParams(location.search).get('mock') === '1';
 async function api(body) {
   if (MOCK) { await new Promise(r => setTimeout(r, 400)); return body.action === 'init' ? {testMode: true, pending: null, docHash: 'x', docs: ['オンライン診療の説明・同意書', '個人情報の取扱方針', 'ご利用にあたっての重要事項・同意書', '診療音声の録音について'].map((t, i) => ({key: 'K' + i, title: t, version: 'v1.0', text: '（画面確認用のダミー本文）\n'.repeat(12)}))} : {ok: true}; }
-  const res = await fetch(API_URL, {method: 'POST', body: JSON.stringify(body)});
+  // Only retry loading available times, never a submission.
+  const readOnly = body.action === 'book_init';
+  const options = {method: 'POST', body: JSON.stringify(body)};
+  let res;
+  try {
+    res = await fetch(API_URL, options);
+  } catch (e) {
+    if (!readOnly) {
+      if (body.action !== 'init') throw e;
+      throw new Error('受付システムに接続できません。少し待って、Squeeze Clinicの公式LINEから開き直してください。');
+    }
+    await new Promise(resolve => setTimeout(resolve, 600));
+    try {
+      res = await fetch(API_URL, options);
+    } catch {
+      throw new Error('受付システムに接続できません。少し待って、Squeeze Clinicの公式LINEから開き直してください。');
+    }
+  }
+  if (!res.ok) throw new Error('受付システムから応答がありません。少し待って、公式LINEから開き直してください。');
   const j = await res.json();
   if (!j.ok) throw new Error(j.error || '処理できませんでした。');
   return j.data;
 }
 // ---- 予約 ----
 let bookData = null, bookDay = '';
+function bookHeading() {
+  document.querySelector('h1').textContent = '診察のご予約'; document.querySelector('.lead').textContent = 'ビデオ通話での診察日時を選べます'; document.title = '診察のご予約｜Squeeze Clinic';
+}
 async function bookStart() {
   if (MOCK) { const t = Date.now() + 86400000; bookData = {current: null, minutes: 20, testMode: true, days: [0, 1, 2].map(i => ({key: 'd' + i, label: (12 + i) + '月' + (1 + i) + '日（' + '水木金'[i] + '）', slots: ['20:00', '20:20', '20:40', '21:00', '翌0:20'].map((l, j) => ({start: t + i * 86400000 + j * 1200000, label: l}))}))}; }
   else bookData = await api({action: 'book_init', idToken});
-  document.querySelector('h1').textContent = '診察のご予約'; document.querySelector('.lead').textContent = 'ビデオ通話での診察日時を選べます'; document.title = '診察のご予約｜Squeeze Clinic';
+  bookHeading();
   bookRender(); show('book');
 }
 async function openRepeatBooking(button) {
@@ -483,13 +504,22 @@ async function start() {
   try {
     if (MOCK) { window.liff = window.liff || {}; liff.getIDToken = () => 'mock'; liff.closeWindow = () => {}; }
     else if (LIFF_ID.startsWith('__')) throw new Error('準備中です（LIFF IDが未設定）。');
-    if (!MOCK) await liff.init({liffId: LIFF_ID});
+    if (!MOCK) {
+      try {
+        await liff.init({liffId: LIFF_ID});
+      } catch (e) {
+        if (e && (e instanceof TypeError || /load failed|failed to fetch|networkerror/i.test(e.message || ''))) {
+          throw new Error('LINEの接続を確認できませんでした。Squeeze Clinicの公式LINEのトークから開き直してください。');
+        }
+        throw e;
+      }
+    }
     if (!MOCK && !liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
     idToken = MOCK ? 'mock' : liff.getIDToken();
     // LINE restores LIFF link parameters during initialization.
     const params = new URLSearchParams(location.search);
     const view = params.get('view');
-    if (view === 'book') { await bookStart(); return; }
+    if (view === 'book') { bookHeading(); await bookStart(); return; }
     if (view === 'order') {
       orderId = params.get('id') || '';
       await orderStart(); return;
