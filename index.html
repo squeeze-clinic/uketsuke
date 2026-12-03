@@ -373,7 +373,6 @@ async function api(body) {
   return j.data;
 }
 // ---- 予約 ----
-const VIEW = new URLSearchParams(location.search).get('view');
 let bookData = null, bookDay = '';
 async function bookStart() {
   if (MOCK) { const t = Date.now() + 86400000; bookData = {current: null, minutes: 20, testMode: true, days: [0, 1, 2].map(i => ({key: 'd' + i, label: (12 + i) + '月' + (1 + i) + '日（' + '水木金'[i] + '）', slots: ['20:00', '20:20', '20:40', '21:00', '翌0:20'].map((l, j) => ({start: t + i * 86400000 + j * 1200000, label: l}))}))}; }
@@ -428,14 +427,13 @@ async function bookCancel() {
   try { const r = await api({action: 'book_cancel', idToken: liff.getIDToken() || idToken}); alert(r.message); await bookStart(); } catch (e) { msg(e.message); }
 }
 // ---- ご注文の確認と同意 ----
-const ORDER_ID = new URLSearchParams(location.search).get('id') || '';
-let orderData = null;
+let orderData = null, orderId = '';
 function esc(t) { return String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
 async function orderStart() {
   document.querySelector('h1').textContent = 'ご注文内容の確認'; document.querySelector('.lead').textContent = 'お薬の説明とお支払い総額をご確認ください'; document.title = 'ご注文内容の確認｜Squeeze Clinic';
   orderData = MOCK ? {orderId: 'SQ-MOCK', status: '同意待ち', plan: 'まとめ買い（3か月分）', items: ['マンジャロ 2.5mg・12本（3か月分）：25,021円（税込）'], usage: 'マンジャロ：週1回、同じ曜日に皮下注射してください。', total: 25021,
     docs: [{key: 'TIRZEPATIDE', title: 'マンジャロ（チルゼパチド）の説明書', version: 'v1.0', text: '（画面確認用のダミー本文）\n'.repeat(12)}], terms: ['お支払いはクレジットカードのみです。', '発送後の返品・キャンセル・返金はお受けできません。'], docHash: 'x'}
-    : await api({action: 'order_init', idToken, orderId: ORDER_ID});
+    : await api({action: 'order_init', idToken, orderId});
   orderRender(); show('order');
 }
 function orderRender() {
@@ -460,7 +458,7 @@ async function orderAgree() {
   $('oBtn').disabled = true; msg('送信しています…');
   try {
     const r = MOCK ? {message: 'ご同意ありがとうございます。お支払い用のリンクを、このLINEで数分以内にお送りします。'}
-      : await api({action: 'order_agree', idToken: liff.getIDToken() || idToken, orderId: ORDER_ID, docHash: orderData.docHash, read: true, agree: true});
+      : await api({action: 'order_agree', idToken: liff.getIDToken() || idToken, orderId, docHash: orderData.docHash, read: true, agree: true});
     msg(''); orderData = {done: true, message: r.message}; orderRender(); window.scrollTo(0, 0);
   } catch (e) { msg(e.message); $('oBtn').disabled = false; }
 }
@@ -488,8 +486,14 @@ async function start() {
     if (!MOCK) await liff.init({liffId: LIFF_ID});
     if (!MOCK && !liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
     idToken = MOCK ? 'mock' : liff.getIDToken();
-    if (VIEW === 'book') { await bookStart(); return; }
-    if (VIEW === 'order') { await orderStart(); return; }
+    // LINE restores LIFF link parameters during initialization.
+    const params = new URLSearchParams(location.search);
+    const view = params.get('view');
+    if (view === 'book') { await bookStart(); return; }
+    if (view === 'order') {
+      orderId = params.get('id') || '';
+      await orderStart(); return;
+    }
     const data = await api({action: 'init', idToken});
     if (data.testMode) $('testNote').hidden = false;
     docs = data.docs; docHash = data.docHash;
