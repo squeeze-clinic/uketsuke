@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<meta name="robots" content="noindex, follow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>はじめての方｜Squeeze Clinic</title>
+<title>はじめての方｜Nolta clinic</title>
 <style>
 *{box-sizing:border-box}
 :root{--navy:#14284F;--blue:#2B6CB0;--line:#9CC3E6;--pale:#EAF3FC;--warn:#E3A857;--green:#06C755;--err:#B42318}
@@ -74,7 +75,7 @@ button:disabled{opacity:.45}
 <body>
 <main>
   <div class="card">
-    <img class="logo" src="logo.png" alt="Squeeze Clinic">
+    <div style="font-size:26px;font-weight:800;letter-spacing:.07em">Nolta clinic</div>
     <h1>はじめての方の受付</h1>
     <p class="lead">問診・本人確認・同意を、この画面でまとめて行います（約10分）</p>
     <p><a href="https://squeeze-clinic.github.io/uketsuke/prices/" target="_blank" rel="noopener noreferrer">マンジャロの料金・送料を確認する</a></p>
@@ -382,13 +383,13 @@ async function api(body) {
   } catch (e) {
     if (!readOnly) {
       if (body.action !== 'init') throw e;
-      throw new Error('受付システムに接続できません。少し待って、Squeeze Clinicの公式LINEから開き直してください。');
+      throw new Error('受付システムに接続できません。少し待って、Nolta clinicの公式LINEから開き直してください。');
     }
     await new Promise(resolve => setTimeout(resolve, 600));
     try {
       res = await fetch(API_URL, options);
     } catch {
-      throw new Error('受付システムに接続できません。少し待って、Squeeze Clinicの公式LINEから開き直してください。');
+      throw new Error('受付システムに接続できません。少し待って、Nolta clinicの公式LINEから開き直してください。');
     }
   }
   if (!res.ok) throw new Error('受付システムから応答がありません。少し待って、公式LINEから開き直してください。');
@@ -399,7 +400,7 @@ async function api(body) {
 // ---- 予約 ----
 let bookData = null, bookDay = '';
 function bookHeading() {
-  document.querySelector('h1').textContent = '診察のご予約'; document.querySelector('.lead').textContent = 'ビデオ通話での診察日時を選べます'; document.title = '診察のご予約｜Squeeze Clinic';
+  document.querySelector('h1').textContent = '診察のご予約'; document.querySelector('.lead').textContent = 'ビデオ通話での診察日時を選べます'; document.title = '診察のご予約｜Nolta clinic';
 }
 async function bookStart() {
   if (MOCK) { const t = Date.now() + 86400000; bookData = {current: null, minutes: 20, testMode: true, days: [0, 1, 2].map(i => ({key: 'd' + i, label: (12 + i) + '月' + (1 + i) + '日（' + '水木金'[i] + '）', slots: ['20:00', '20:20', '20:40', '21:00', '翌0:20'].map((l, j) => ({start: t + i * 86400000 + j * 1200000, label: l}))}))}; }
@@ -457,7 +458,7 @@ async function bookCancel() {
 let orderData = null, orderId = '';
 function esc(t) { return String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
 async function orderStart() {
-  document.querySelector('h1').textContent = 'ご注文内容の確認'; document.querySelector('.lead').textContent = 'お薬の説明とお支払い総額をご確認ください'; document.title = 'ご注文内容の確認｜Squeeze Clinic';
+  document.querySelector('h1').textContent = 'ご注文内容の確認'; document.querySelector('.lead').textContent = 'お薬の説明とお支払い総額をご確認ください'; document.title = 'ご注文内容の確認｜Nolta clinic';
   orderData = MOCK ? {orderId: 'SQ-MOCK', status: '同意待ち', plan: 'まとめ買い（3か月分）', items: ['マンジャロ 2.5mg・12本（3か月分）：25,021円（税込）'], usage: 'マンジャロ：週1回、同じ曜日に皮下注射してください。', total: 25021,
     docs: [{key: 'TIRZEPATIDE', title: 'マンジャロ（チルゼパチド）の説明書', version: 'v1.0', text: '（画面確認用のダミー本文）\n'.repeat(12)}], terms: ['お支払いはクレジットカードのみです。', '発送後の返品・キャンセル・返金はお受けできません。'], docHash: 'x'}
     : await api({action: 'order_init', idToken, orderId});
@@ -557,7 +558,7 @@ async function start() {
         await liff.init({liffId: LIFF_ID});
       } catch (e) {
         if (e && (e instanceof TypeError || /load failed|failed to fetch|networkerror/i.test(e.message || ''))) {
-          throw new Error('LINEの接続を確認できませんでした。Squeeze Clinicの公式LINEのトークから開き直してください。');
+          throw new Error('LINEの接続を確認できませんでした。Nolta clinicの公式LINEのトークから開き直してください。');
         }
         throw e;
       }
