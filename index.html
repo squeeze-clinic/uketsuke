@@ -463,8 +463,50 @@ async function orderStart() {
     : await api({action: 'order_init', idToken, orderId});
   orderRender(); show('order');
 }
+
+async function bankApi(action) {
+  return api({action,orderId,idToken:liff.getIDToken()||idToken});
+}
+function bankOrderRender(box,b){
+  box.replaceChildren();
+  const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;box.appendChild(e);return e;};
+  const button=(t,fn)=>{const e=add('button',t);e.className='primary';e.style.width='100%';e.type='button';e.onclick=()=>fn(e);};
+  add('h2','銀行振込のご案内');
+  if(!b||!['waiting','reported','paid'].includes(b.status)||!Number.isSafeInteger(b.total)||b.total<=0||!Array.isArray(b.items)||!b.items.length){add('p','内容を表示できません。お振込みの前に公式LINEへお問い合わせください。');return;}
+  b.items.forEach(x=>add('p',String(x)));
+  add('strong','お支払い総額 '+b.total.toLocaleString('ja-JP')+'円（税込・送料込み）');
+  if(b.status==='reported'){add('p','振込のご連絡を受け付けました。着金確認までお待ちください。');return;}
+  if(b.status==='paid'){
+    add('p','当院で着金を確認しました。');
+    if(!b.receiptReady){add('p','領収書の準備ができ次第、公式LINEでご案内します。');return;}
+    button('領収書PDFを開く',async e=>{
+      e.disabled=true;
+      try{
+        const r=await bankApi('bank_receipt');
+        if(typeof r.base64!=='string'||r.base64.length>4000000)throw Error();
+        const raw=atob(r.base64);if(!raw.startsWith('%PDF-'))throw Error();
+        const addr=URL.createObjectURL(new Blob([Uint8Array.from(raw,m=>m.charCodeAt(0))],{type:'application/pdf'}));
+        const a=add('a','領収書PDFを開く・保存する');a.href=addr;a.download='領収書.pdf';a.target='_blank';a.rel='noopener noreferrer';
+        window.setTimeout(()=>{a.remove();URL.revokeObjectURL(addr);},300000);msg('下のリンクから領収書をご確認ください。');
+      }catch(_){msg('領収書を開けませんでした。公式LINEから開き直してください。');}finally{e.disabled=false;}
+    });return;
+  }
+  const p=b.bank;
+  if(!p||!['bank','branch','type','account','holder'].every(k=>typeof p[k]==='string'&&p[k].trim())||!/^\d{7}$/.test(p.account)){add('p','振込先を表示できません。お振込みの前に公式LINEへお問い合わせください。');return;}
+  add('p','銀行・支店：'+p.bank+' '+p.branch);
+  add('p','口座種別・番号：'+p.type+' '+p.account);
+  add('p','口座名義：'+p.holder);
+  add('p','お振込み後、下のボタンを押してください。');
+  button('振込完了を連絡',async e=>{
+    e.disabled=true;
+    try{const r=await bankApi('bank_report');if(!['reported','paid'].includes(r.status))throw Error();await orderStart();}
+    catch(_){msg('送信結果を確認できません。少し待って、画面を開き直してください。');if(e.isConnected)e.disabled=false;}
+  });
+}
+
 function orderRender() {
   const d = orderData, box = $('orderBody');
+  if(d&&d.bankInvoice){bankOrderRender(box,d.bankInvoice);return;}
   if (d.done) { box.innerHTML = '<div class="done-mark">✓</div><p class="center">' + esc(d.message) + '</p><button class="primary" style="width:100%" onclick="closeApp()">閉じる</button>'; return; }
   box.innerHTML = (d.testMode ? '<p class="hint">現在はテスト期間です（架空の注文）。</p>' : '') +
     '<p class="hint">購入方法：' + esc(d.plan) + '</p>' +
