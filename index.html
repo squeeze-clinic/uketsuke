@@ -551,6 +551,8 @@ async function submit() {
 
 async function start() {
   try {
+    // Keep the original URL context before LIFF restores/clears its callback parameters.
+    const bareEntry = !location.search && !location.hash;
     if (MOCK) { window.liff = window.liff || {}; liff.getIDToken = () => 'mock'; liff.closeWindow = () => {}; }
     else if (LIFF_ID.startsWith('__')) throw new Error('準備中です（LIFF IDが未設定）。');
     if (!MOCK) {
@@ -563,7 +565,39 @@ async function start() {
         throw e;
       }
     }
-    if (!MOCK && !liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
+    if (!MOCK && !liff.isLoggedIn()) {
+      // Only stop automatic OAuth navigation for the bare URL opened outside LINE.
+      // Preserve every parameterized link, LIFF/browser callback and existing session.
+      if (bareEntry && !liff.isInClient() && !/\bLine\//i.test(navigator.userAgent)) {
+        $('loadingText').textContent = 'こちらは旧受付です。以前の案内を続ける方はLINEログインして進めます。開けない場合やすでにお支払い済みの場合は、公式LINEのトークから元の案内をご確認ください。再度のお支払いは不要です。';
+        const guide = $('loadingText').parentElement;
+        const line = document.createElement('a');
+        line.className = 'primary';
+        line.style.cssText = 'display:block;border-radius:999px;padding:14px;text-align:center;text-decoration:none;font-weight:700';
+        line.href = 'https://line.me/R/ti/p/@887vpmbj';
+        line.textContent = '公式LINEを開く';
+        guide.appendChild(line);
+        const login = document.createElement('button');
+        login.type = 'button';
+        login.className = 'secondary';
+        login.style.cssText = 'display:block;width:100%;margin-top:12px';
+        login.textContent = '旧受付をLINEログインして続ける';
+        login.onclick = () => {
+          try { liff.login({redirectUri: location.href}); }
+          catch (_) { $('loadingText').textContent = 'LINE認証を開始できませんでした。公式LINEのトークから元の案内を開き直してください。再度のお支払いは不要です。'; }
+        };
+        guide.appendChild(login);
+        const p = document.createElement('p');
+        p.className = 'hint center';
+        const current = document.createElement('a');
+        current.href = 'https://nolta-clinic.pages.dev/intake/start/';
+        current.textContent = '新規受付のご案内はこちら';
+        p.appendChild(current);
+        guide.appendChild(p);
+        return;
+      }
+      liff.login({redirectUri: location.href}); return;
+    }
     idToken = MOCK ? 'mock' : liff.getIDToken();
     // LINE restores LIFF link parameters during initialization.
     const params = new URLSearchParams(location.search);
